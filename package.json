@@ -1,0 +1,14 @@
+{
+  "name": "memoires-vivantes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exposition historique interactive avec synchronisation WebSocket",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.3"
+  }
+}

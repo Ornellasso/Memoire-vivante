@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mémoires vivantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/screen.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="screen-page">
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <main id="screen-app">
+    <section id="screen-home" class="screen-view" aria-label="Accueil de l'exposition">
+      <header class="screen-header">
+        <div class="brand-mark" aria-hidden="true">MV</div>
+        <p>Exposition historique interactive</p>
+      </header>
+      <div class="screen-home-grid">
+        <div class="screen-copy">
+          <p class="eyebrow">Une mémoire à partager</p>
+          <h1>Mémoires<br><em>vivantes</em></h1>
+          <p class="screen-intro">Derrière chaque nom, une histoire.<br>Derrière chaque histoire, une lutte.</p>
+        </div>
+        <div id="portrait-orbit" class="portrait-orbit" aria-label="Cinq personnalités"></div>
+      </div>
+      <aside class="scan-panel">
+        <img id="session-qr" src="assets/images/qr-placeholder.png" alt="QR code vers l'interface mobile" width="150" height="150">
+        <div>
+          <strong>Votre histoire vous attend</strong>
+          <span>Scannez pour découvrir les cinq parcours</span>
+        </div>
+      </aside>
+      <footer class="screen-footer">
+        <span>Ils ont porté une histoire.</span>
+        <strong>À nous de la transmettre.</strong>
+      </footer>
+    </section>
+
+    <section id="screen-story" class="screen-view screen-story" aria-live="polite" hidden>
+      <div class="story-portrait-wrap">
+        <img id="story-portrait" src="" alt="">
+        <span class="story-shared">Histoire mise en lumière par un visiteur</span>
+      </div>
+      <article class="story-content">
+        <p id="story-country" class="eyebrow"></p>
+        <h2 id="story-name"></h2>
+        <p id="story-dates" class="story-dates"></p>
+        <h3 id="story-title"></h3>
+        <p id="story-anecdote"></p>
+        <blockquote id="story-takeaway"></blockquote>
+      </article>
+    </section>
+  </main>
+  <script>window.MEMOIRES_ROLE = "screen";</script>
+  <script src="js/data.js"></script>
+  <script src="js/synchronization.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/screen.js"></script>
+</body>
+</html>

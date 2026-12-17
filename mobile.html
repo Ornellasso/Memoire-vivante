@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mémoires vivantes — Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="mobile-page">
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <main id="mobile-app">
+    <section id="mobile-home" class="mobile-view" aria-labelledby="mobile-title">
+      <header class="mobile-header">
+        <div class="brand-mark" aria-hidden="true">MV</div>
+        <span>Exposition mobile</span>
+      </header>
+      <div class="mobile-hero">
+        <p class="eyebrow">Une histoire personnelle</p>
+        <h1 id="mobile-title">Mémoires<br><em>vivantes</em></h1>
+        <p>Rencontrez ceux qui ont fait émerger les indépendances africaines.</p>
+        <button id="discover-button" class="primary-button" type="button">
+          Découvrir les histoires <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="mobile-hero-art" aria-hidden="true">
+        <span class="sun"></span>
+        <span class="path"></span>
+        <span class="person silhouette-a"></span>
+        <span class="person silhouette-b"></span>
+      </div>
+    </section>
+
+    <section id="mobile-gallery" class="mobile-view" hidden aria-labelledby="gallery-title">
+      <header class="mobile-subheader">
+        <button class="icon-button back-home" type="button" aria-label="Retour à l'accueil">←</button>
+        <p>Mémoires vivantes</p>
+      </header>
+      <div class="gallery-heading">
+        <p class="eyebrow">Choisissez un parcours</p>
+        <h1 id="gallery-title">Les voix<br>qui ont marqué</h1>
+      </div>
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">Rechercher par nom ou pays</span>
+        <input id="person-search" type="search" placeholder="Nom ou pays" autocomplete="off">
+      </label>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <p id="no-results" class="no-results" hidden>Aucune personnalité trouvée.</p>
+    </section>
+
+    <section id="mobile-story" class="mobile-view" hidden aria-labelledby="story-name">
+      <header class="mobile-subheader story-subheader">
+        <button class="icon-button back-gallery" type="button" aria-label="Retour à la galerie">←</button>
+        <p>La mémoire en partage</p>
+      </header>
+      <article class="mobile-story-card">
+        <div class="mobile-story-portrait">
+          <img id="mobile-story-portrait" src="" alt="">
+          <p id="mobile-story-country"></p>
+        </div>
+        <div class="mobile-story-copy">
+          <p id="mobile-story-dates" class="story-dates"></p>
+          <h1 id="story-name"></h1>
+          <h2 id="story-title"></h2>
+          <p id="story-anecdote"></p>
+          <blockquote id="story-takeaway"></blockquote>
+          <button id="share-button" class="primary-button" type="button">
+            Faire découvrir cette histoire <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <section id="share-dialog" class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
+      <div class="share-dialog-backdrop"></div>
+      <div class="share-dialog-card">
+        <button id="close-share" class="dialog-close" type="button" aria-label="Fermer">×</button>
+        <p class="eyebrow">Un geste facultatif</p>
+        <h2 id="share-title">Souhaitez-vous mettre cette histoire en lumière sur le grand écran ?</h2>
+        <div class="dialog-actions">
+          <button id="confirm-share" class="primary-button" type="button">Oui, partager l'histoire</button>
+          <button id="continue-share" class="text-button" type="button">Continuer ma visite</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="share-confirmation" class="share-confirmation" role="status" aria-live="polite" hidden>
+      <div class="confirmation-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">Histoire envoyée</p>
+      <h1>Votre histoire est maintenant mise en lumière !</h1>
+      <p id="share-status">Synchronisation locale activée.</p>
+      <button id="back-gallery" class="primary-button" type="button">Retour à la galerie</button>
+    </section>
+  </main>
+  <script>window.MEMOIRES_ROLE = "mobile";</script>
+  <script src="js/data.js"></script>
+  <script src="js/synchronization.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/mobile.js"></script>
+</body>
+</html>
