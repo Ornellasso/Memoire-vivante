@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mémoires vivantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/screen.css?v=16">
+  <link rel="stylesheet" href="css/animations.css?v=6">
+</head>
+<body class="screen-page">
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <main id="screen-app">
+    <section id="screen-home" class="screen-view screen-home" aria-label="Accueil de l'exposition">
+      <header class="screen-header">
+        <div class="screen-brand">
+          <span class="brand-mark" aria-hidden="true">MV</span>
+          <span class="screen-brand-copy">
+            <strong>Mémoires vivantes</strong>
+            <small>Archives de la résistance</small>
+          </span>
+        </div>
+        <aside id="share-panel" class="scan-panel" aria-label="Partager une histoire">
+          <img id="session-qr" alt="QR code vers l'interface mobile" width="150" height="150">
+          <div>
+            <strong>À vous de transmettre</strong>
+            <span>Scannez et choisissez une histoire.</span>
+            <span id="qr-unavailable" role="status" hidden>QR code indisponible. Vérifiez la connexion au service de génération.</span>
+          </div>
+        </aside>
+      </header>
+      <div class="hero-layout">
+        <div class="screen-copy">
+          <p class="eyebrow">Étude visuelle · une mémoire en mouvement</p>
+          <h1>Mémoires<br><em>vivantes</em></h1>
+          <p class="screen-intro">Cinq trajectoires de résistance et de liberté.<br><strong>Une mémoire à transmettre.</strong></p>
+          <p class="screen-instruction">L’histoire choisie sur votre téléphone s’affichera ici.</p>
+          <ul id="figure-index" class="figure-index" aria-label="Les cinq personnalités de l’exposition"></ul>
+        </div>
+        <figure class="hero-portrait" aria-label="Illustration animée d'un résistant">
+          <div class="resistance-scene" aria-hidden="true">
+            <div class="resistance-halo"></div>
+            <svg class="resistance-illustration" viewBox="0 0 620 760" focusable="false">
+              <defs>
+                <linearGradient id="coat-half-color" gradientUnits="userSpaceOnUse" x1="140" y1="0" x2="540" y2="0">
+                  <stop offset="0" stop-color="#76533B"></stop>
+                  <stop offset=".46" stop-color="#B37A4B"></stop>
+                  <stop offset=".5" stop-color="#302A22"></stop>
+                  <stop offset="1" stop-color="#171614"></stop>
+                </linearGradient>
+                <linearGradient id="skin-half-color" gradientUnits="userSpaceOnUse" x1="280" y1="0" x2="550" y2="0">
+                  <stop offset="0" stop-color="#A77B55"></stop>
+                  <stop offset=".46" stop-color="#D2A16E"></stop>
+                  <stop offset=".5" stop-color="#51463A"></stop>
+                  <stop offset="1" stop-color="#26231F"></stop>
+                </linearGradient>
+                <linearGradient id="scarf-half-color" gradientUnits="userSpaceOnUse" x1="270" y1="0" x2="410" y2="0">
+                  <stop offset="0" stop-color="#B37A4B"></stop>
+                  <stop offset=".46" stop-color="#D5A76E"></stop>
+                  <stop offset=".5" stop-color="#463A2B"></stop>
+                  <stop offset="1" stop-color="#1C1A17"></stop>
+                </linearGradient>
+              </defs>
+              <path class="resistance-wave resistance-wave-back" d="M-65 480c86-61 152-43 227 3s138 52 217-2 150-62 245-12"></path>
+              <path class="resistance-wave resistance-wave-front" d="M-80 578c93-55 163-36 237 8s139 46 212-5 148-57 252-4"></path>
+              <ellipse class="resistance-ground" cx="320" cy="713" rx="194" ry="20"></ellipse>
+              <g class="resistance-figure">
+                <path class="resistance-coat" d="M274 326 307 293h62l38 40c48 12 77 57 88 119l28 222H143l35-218c9-57 39-102 96-130Z"></path>
+                <path class="resistance-shoulder resistance-shoulder-warm" d="m266 345 37-25 23 18-31 29Z"></path>
+                <path class="resistance-shoulder resistance-shoulder-shadow" d="m373 338 27-19 34 31-34 24Z"></path>
+                <path class="resistance-lapel resistance-lapel-warm" d="m306 299 32 38-30 48-32-40Z"></path>
+                <path class="resistance-lapel resistance-lapel-shadow" d="m369 300-31 37 30 48 36-42Z"></path>
+                <path class="resistance-shirt" d="m329 337 10 13-11 34 8 21h25l-5-38 12-22-19-12Z"></path>
+                <path class="resistance-coat-panel resistance-panel-warm" d="m291 343 25 15-42 191-22-9 27-155Z"></path>
+                <path class="resistance-coat-panel resistance-panel-shadow" d="m374 350 22-13 66 206-24 9-37-143Z"></path>
+                <path class="resistance-strap resistance-strap-warm" d="m284 365 17 7-56 209-17-6Z"></path>
+                <path class="resistance-strap resistance-strap-shadow" d="m381 363 17-5 55 206-17 5Z"></path>
+                <path class="resistance-coat resistance-left-arm" d="M275 342c-33 11-52 40-62 82l-27 111c-5 20 3 35 18 39 15 4 25-6 30-22l36-106 37-31Z"></path>
+                <path class="resistance-pocket resistance-pocket-warm" d="m263 468 42 13-12 48-42-11Z"></path>
+                <path class="resistance-pocket resistance-pocket-shadow" d="m394 456 40-9 12 47-41 10Z"></path>
+                <path class="resistance-pocket-flap resistance-flap-warm" d="m263 468 42 13-4 13-42-11Z"></path>
+                <path class="resistance-pocket-flap resistance-flap-shadow" d="m394 456 40-9 3 13-40 10Z"></path>
+                <path class="resistance-cuff resistance-cuff-warm" d="m202 520 34 10-8 24-34-10Z"></path>
+                <g class="resistance-raised-arm">
+                  <path class="resistance-coat" d="M382 341c31 4 51 24 61 54l-14 65-42-10 8-44-44-17Z"></path>
+                  <path class="resistance-cuff resistance-cuff-shadow" d="m425 394 31 9-7 22-31-9Z"></path>
+                  <path class="resistance-skin" d="m430 406 20-67 13-65 30 7-10 70-18 77Z"></path>
+                  <path class="resistance-skin" d="m461 278 7-59c1-10 7-16 15-15 9 1 12 8 11 18l-2 17 10-37c3-10 10-14 18-11 8 3 10 10 7 20l-5 19 10-25c4-9 12-11 19-7 7 4 8 12 4 21l-10 24c8-8 17-8 22-2 6 6 4 14-3 22l-30 33-46 17Z"></path>
+                  <path class="resistance-detail" d="m483 221 15 2m9-14 14 4m9-6 12 5m-51 26 39 10"></path>
+                </g>
+                <path class="resistance-skin" d="M306 254c6 23 18 37 33 40 16-3 27-16 34-40l-5 60-29 25-32-28Z"></path>
+                <path class="resistance-neck-shadow" d="M340 291c13-2 24-15 33-37l-5 60-28 25Z"></path>
+                <path class="resistance-skin" d="M289 193c0-34 24-57 58-57s58 23 58 57c0 39-9 69-26 86-9 9-20 13-32 13s-23-4-32-13c-17-17-26-47-26-86Z"></path>
+                <path class="resistance-face-detail" d="M323 205h13m22 0h13m-27 12-3 13m-13 12c8 5 17 5 24 0"></path>
+                <path class="resistance-beret" d="M286 177c1-35 33-57 69-54 29 2 50 17 57 39-26-8-53-4-75 7-17 8-34 11-51 8Z"></path>
+                <path class="resistance-beret-highlight" d="M303 151c15-19 42-23 62-15"></path>
+                <path class="resistance-detail" d="M286 177c30 4 73-3 126-15"></path>
+                <path class="resistance-coat resistance-scarf" d="m303 307 34 35 36-36 29 36-43 50-57-47-28 31-19-29 33-45Z"></path>
+                <path class="resistance-scarf-fold" d="m298 335 40 34 38-32m-63 49 21 18 23-19"></path>
+                <path class="resistance-detail" d="M315 392 288 600m70-206 17 210m83-198 31 194M235 526l-22 88m227-94 27 91"></path>
+                <path class="resistance-belt" d="M216 558c78 22 163 16 237-7l7 20c-80 25-166 33-251 8Z"></path>
+                <rect class="resistance-buckle" x="331" y="561" width="23" height="19" rx="3"></rect>
+                <circle class="resistance-button" cx="345" cy="424" r="4"></circle>
+                <circle class="resistance-button" cx="342" cy="455" r="4"></circle>
+                <circle class="resistance-button" cx="338" cy="486" r="4"></circle>
+                <path class="resistance-bag" d="m173 552 67 18-18 104-75-7Z"></path>
+                <path class="resistance-detail" d="M157 621l49 4m-44-30 49 4M220 538h43m136-12h48"></path>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Figure de résistance · dessin animé</figcaption>
+        </figure>
+      </div>
+      <footer class="screen-footer">
+        <span>Projet de résistance · créé par Ornella Assogba · généré par IA</span>
+        <strong>La mémoire est une action.</strong>
+      </footer>
+    </section>
+
+    <section id="screen-story" class="screen-view screen-story" aria-live="polite" hidden>
+      <div class="story-portrait-wrap">
+        <img id="story-portrait" src="" alt="">
+        <span id="story-index" class="story-index"></span>
+        <span class="story-shared">Histoire mise en lumière par un visiteur</span>
+        <span id="story-photo-credit" class="story-photo-credit"></span>
+      </div>
+      <article class="story-content">
+        <p id="story-country" class="eyebrow"></p>
+        <h2 id="story-name"></h2>
+        <p id="story-dates" class="story-dates"></p>
+        <h3 id="story-title"></h3>
+        <p id="story-anecdote"></p>
+        <blockquote id="story-takeaway"></blockquote>
+      </article>
+    </section>
+  </main>
+  <script src="js/realtime-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/synchronization.js"></script>
+  <script src="js/three-scene.js?v=5"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/screen.js?v=10"></script>
+</body>
+</html>
